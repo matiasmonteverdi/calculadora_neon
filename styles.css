@@ -1,0 +1,370 @@
+body {
+    background: #000000;
+    font-family: 'IBM Plex Mono', monospace;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow: hidden;
+    margin: 0;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(ellipse at center, #001a00 0%, #000000 100%);
+    z-index: -2;
+}
+
+.animated-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: 0.3;
+}
+
+.grid-line {
+    position: absolute;
+    background: #0f0;
+    box-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
+}
+
+.grid-line.horizontal {
+    height: 1px;
+    width: 100%;
+    left: 0;
+    animation: slideHorizontal 3s linear infinite;
+}
+
+.grid-line.vertical {
+    width: 1px;
+    height: 100%;
+    top: 0;
+    animation: slideVertical 3s linear infinite;
+}
+
+@keyframes slideHorizontal {
+    0% {
+        transform: translateY(0);
+    }
+
+    100% {
+        transform: translateY(100vh);
+    }
+}
+
+@keyframes slideVertical {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(100vw);
+    }
+}
+
+.floating-char {
+    position: absolute;
+    color: #0f0;
+    font-family: 'IBM Plex Mono', monospace;
+    opacity: 0.2;
+    text-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
+    animation: float 10s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.2;
+    }
+
+    90% {
+        opacity: 0.2;
+    }
+
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+}
+
+.ibm-terminal {
+    background: #000000;
+    border: 3px solid #0f0;
+    border-radius: 8px;
+    box-shadow:
+        0 0 20px rgba(0, 255, 0, 0.3),
+        0 0 40px rgba(0, 255, 0, 0.2),
+        inset 0 0 60px rgba(0, 255, 0, 0.05);
+    padding: 24px;
+    max-width: 420px;
+    width: 100%;
+    position: relative;
+}
+
+.ibm-header {
+    color: #0f0;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(0, 255, 0, 0.8);
+    letter-spacing: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.display-container {
+    margin-bottom: 20px;
+}
+
+.operation-display {
+    background: transparent;
+    color: #0f0;
+    font-size: 1rem;
+    padding: 5px 20px;
+    text-align: right;
+    min-height: 30px;
+    opacity: 0.7;
+    letter-spacing: 1px;
+}
+
+.ibm-display {
+    background: #001a00;
+    border: 2px solid #0f0;
+    color: #0f0;
+    font-size: 2.5rem;
+    font-weight: 700;
+    padding: 20px;
+    text-align: right;
+    border-radius: 4px;
+    text-shadow: 0 0 10px rgba(0, 255, 0, 0.8);
+    letter-spacing: 2px;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    word-break: break-all;
+    box-shadow: inset 0 0 20px rgba(0, 255, 0, 0.1);
+    transition: all 0.2s ease;
+}
+
+.ibm-display.flash {
+    animation: displayFlash 0.3s ease;
+}
+
+@keyframes displayFlash {
+
+    0%,
+    100% {
+        background: #001a00;
+    }
+
+    50% {
+        background: #003300;
+        box-shadow: inset 0 0 30px rgba(0, 255, 0, 0.3);
+    }
+}
+
+.ibm-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.ibm-btn {
+    background: #001a00;
+    border: 2px solid #0f0;
+    color: #0f0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.1s;
+    border-radius: 4px;
+    font-family: 'IBM Plex Mono', monospace;
+    text-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
+    position: relative;
+    overflow: hidden;
+}
+
+.ibm-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(0, 255, 0, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.ibm-btn:hover {
+    background: #003300;
+    box-shadow: 0 0 15px rgba(0, 255, 0, 0.5);
+    text-shadow: 0 0 10px rgba(0, 255, 0, 1);
+}
+
+.ibm-btn:active::before {
+    width: 200%;
+    height: 200%;
+}
+
+.ibm-btn.active {
+    background: #005500;
+    box-shadow:
+        inset 0 0 10px rgba(0, 255, 0, 0.5),
+        0 0 20px rgba(0, 255, 0, 0.6);
+    border-color: #0ff;
+}
+
+.ibm-btn-operator {
+    background: #002200;
+}
+
+.ibm-btn-equals {
+    background: #003300;
+}
+
+.ibm-btn-wide {
+    grid-column: span 2;
+}
+
+.ibm-footer {
+    color: #0f0;
+    font-size: 0.85rem;
+    text-align: center;
+    text-shadow: 0 0 5px rgba(0, 255, 0, 0.6);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0 0 0;
+    border-top: 1px solid rgba(0, 255, 0, 0.2);
+}
+
+.status-indicator {
+    color: #0f0;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.3;
+    }
+}
+
+.keyboard-hint {
+    opacity: 0.6;
+    font-size: 0.75rem;
+}
+
+.blink {
+    animation: blink 1s step-start infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+.scanline {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to bottom,
+            transparent 50%,
+            rgba(0, 255, 0, 0.02) 50%);
+    background-size: 100% 4px;
+    pointer-events: none;
+    animation: scanline 8s linear infinite;
+    z-index: 1;
+}
+
+@keyframes scanline {
+    0% {
+        background-position: 0 0;
+    }
+
+    100% {
+        background-position: 0 100%;
+    }
+}
+
+.crt-flicker {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 255, 0, 0.02);
+    pointer-events: none;
+    animation: flicker 0.15s infinite;
+    z-index: 1;
+}
+
+@keyframes flicker {
+    0% {
+        opacity: 0.98;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0.98;
+    }
+}
+
+@media (max-width: 480px) {
+    .ibm-terminal {
+        padding: 16px;
+    }
+
+    .ibm-display {
+        font-size: 2rem;
+        padding: 15px;
+        min-height: 60px;
+    }
+
+    .ibm-btn {
+        padding: 15px;
+        font-size: 1.1rem;
+    }
+
+    .ibm-header {
+        font-size: 1.2rem;
+    }
+}

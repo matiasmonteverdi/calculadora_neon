@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEON CALC</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="animated-bg" id="animatedBg"></div>
+    
+    <div class="container">
+        <div class="ibm-terminal">
+            <div class="scanline"></div>
+            <div class="crt-flicker"></div>
+            
+            <div class="ibm-header">
+                <span class="blink">█</span> NEON CALC <span class="blink">█</span>
+            </div>
+            
+            <div class="display-container">
+                <div id="operation-display" class="operation-display"></div>
+                <div id="display" class="ibm-display">0</div>
+            </div>
+            
+            <div class="ibm-grid">
+                <button class="ibm-btn" data-action="clear">AC</button>
+                <button class="ibm-btn" data-action="sign">+/-</button>
+                <button class="ibm-btn" data-action="percent">%</button>
+                <button class="ibm-btn ibm-btn-operator" data-operation="/">÷</button>
+                
+                <button class="ibm-btn" data-number="7">7</button>
+                <button class="ibm-btn" data-number="8">8</button>
+                <button class="ibm-btn" data-number="9">9</button>
+                <button class="ibm-btn ibm-btn-operator" data-operation="*">×</button>
+                
+                <button class="ibm-btn" data-number="4">4</button>
+                <button class="ibm-btn" data-number="5">5</button>
+                <button class="ibm-btn" data-number="6">6</button>
+                <button class="ibm-btn ibm-btn-operator" data-operation="-">−</button>
+                
+                <button class="ibm-btn" data-number="1">1</button>
+                <button class="ibm-btn" data-number="2">2</button>
+                <button class="ibm-btn" data-number="3">3</button>
+                <button class="ibm-btn ibm-btn-operator" data-operation="+">+</button>
+                
+                <button class="ibm-btn ibm-btn-wide" data-number="0">0</button>
+                <button class="ibm-btn" data-action="decimal">.</button>
+                <button class="ibm-btn ibm-btn-equals" data-action="equals">=</button>
+            </div>
+            
+            <div class="ibm-footer">
+                <span class="status-indicator">●</span> READY
+                <span class="keyboard-hint">USE KEYBOARD</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
